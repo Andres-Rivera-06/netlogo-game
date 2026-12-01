@@ -604,3 +604,87 @@ to mover-flechas
     ]
   ]
 end
+
+
+;; ---------------------------------------------------------------------
+;;  NIVEL 3: HIELO RESBALOSO
+;; ---------------------------------------------------------------------
+
+to deslizar
+  ask guerreros with [deslizando?] [
+    let destino patch-ahead 1
+    ifelse destino = nobody or [tipo] of destino = "pared" [
+      set deslizando? false
+    ] [
+      move-to destino
+      if member? ([tipo] of destino) ["nieve" "salida" "peligro"] [ set deslizando? false ]
+    ]
+  ]
+end
+
+;; ---------------------------------------------------------------------
+;;  NIVEL 4: OSCURIDAD Y ANTORCHA
+;; ---------------------------------------------------------------------
+
+to correr-tiempo
+  set tiempo tiempo - 0.08
+  if tiempo <= 0 [
+    morir "¡Tu antorcha se apagó en la oscuridad!"
+    if estado = "jugando" [ set tiempo 30 ]
+  ]
+end
+
+to actualizar-oscuridad
+  let g one-of guerreros
+  if g = nobody [ stop ]
+  ;; la luz de la antorcha se achica a medida que se gasta
+  set radio-vision max (list 1.5 (min (list 4.5 (1.5 + tiempo / 20))))
+  ask patches [
+    let d distance g
+    set pcolor ifelse-value (d <= radio-vision) [color-base]
+      [ ifelse-value (d <= radio-vision + 1.5) [max (list 0 (color-base - 2))] [black] ]
+  ]
+  ask (turtle-set decoraciones tesoros salidas) [ set hidden? (distance g > radio-vision + 1) ]
+end
+
+;; ---------------------------------------------------------------------
+;;  NIVEL 3: HIELO RESBALOSO
+;; ---------------------------------------------------------------------
+
+to deslizar
+  ask guerreros with [deslizando?] [
+    let destino patch-ahead 1
+    ifelse destino = nobody or [tipo] of destino = "pared" [
+      set deslizando? false
+    ] [
+      move-to destino
+      if member? ([tipo] of destino) ["nieve" "salida" "peligro"] [ set deslizando? false ]
+    ]
+  ]
+end
+
+;; ---------------------------------------------------------------------
+;;  NIVEL 4: OSCURIDAD Y ANTORCHA
+;; ---------------------------------------------------------------------
+
+to correr-tiempo
+  set tiempo tiempo - 0.08
+  if tiempo <= 0 [
+    morir "¡Tu antorcha se apagó en la oscuridad!"
+    if estado = "jugando" [ set tiempo 30 ]
+  ]
+end
+
+to actualizar-oscuridad
+  let g one-of guerreros
+  if g = nobody [ stop ]
+  ;; la luz de la antorcha se achica a medida que se gasta
+  set radio-vision max (list 1.5 (min (list 4.5 (1.5 + tiempo / 20))))
+  ask patches [
+    let d distance g
+    set pcolor ifelse-value (d <= radio-vision) [color-base]
+      [ ifelse-value (d <= radio-vision + 1.5) [max (list 0 (color-base - 2))] [black] ]
+  ]
+  ask (turtle-set decoraciones tesoros salidas) [ set hidden? (distance g > radio-vision + 1) ]
+end
+
