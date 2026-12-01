@@ -605,7 +605,6 @@ to mover-flechas
   ]
 end
 
-
 ;; ---------------------------------------------------------------------
 ;;  NIVEL 3: HIELO RESBALOSO
 ;; ---------------------------------------------------------------------
@@ -648,43 +647,189 @@ to actualizar-oscuridad
 end
 
 ;; ---------------------------------------------------------------------
-;;  NIVEL 3: HIELO RESBALOSO
+;;  NIVEL 5: LOBOS QUE PERSIGUEN Y SALEN DE SUS GUARIDAS
 ;; ---------------------------------------------------------------------
 
-to deslizar
-  ask guerreros with [deslizando?] [
-    let destino patch-ahead 1
-    ifelse destino = nobody or [tipo] of destino = "pared" [
-      set deslizando? false
-    ] [
-      move-to destino
-      if member? ([tipo] of destino) ["nieve" "salida" "peligro"] [ set deslizando? false ]
+to mover-lobos
+  if ticks mod 4 != 0 [ stop ]
+  let g one-of guerreros
+  ask enemigos with [clase = "lobo"] [
+    let libres neighbors4 with [tipo = "suelo" and not any? enemigos-here]
+    if any? libres [
+      ifelse g != nobody and distance g < 7 and random 10 < 8
+        [ move-to min-one-of libres [distance g] ]
+        [ move-to one-of libres ]
+    ]
+  ]
+end
+
+to criar-lobos
+  if ticks mod 90 != 0 [ stop ]
+  if count enemigos with [clase = "lobo"] >= 6 or not any? guaridas [ stop ]
+  let g one-of guerreros
+  ask one-of guaridas [
+    let libre one-of neighbors4 with [tipo = "suelo" and not any? turtles-here and distance g > 3]
+    if libre != nobody [
+      ask libre [
+        sprout-enemigos 1 [ set clase "lobo" set shape "lobo" set color 4 set size 0.95 set salud 1 ]
+      ]
+      output-print "¡Un lobo salió de su guarida!"
     ]
   ]
 end
 
 ;; ---------------------------------------------------------------------
-;;  NIVEL 4: OSCURIDAD Y ANTORCHA
+;;  NIVEL 6: MORVATH, EL HECHICERO DE CENIZA
 ;; ---------------------------------------------------------------------
 
-to correr-tiempo
-  set tiempo tiempo - 0.08
-  if tiempo <= 0 [
-    morir "¡Tu antorcha se apagó en la oscuridad!"
-    if estado = "jugando" [ set tiempo 30 ]
+to mover-jefe
+  let ritmo ifelse-value (recogidas >= 4) [1] [max (list 1 (4 - recogidas))]
+  if ticks mod ritmo = 0 [
+    ask jefes [
+      let destino patch-at direccion 0
+      if destino = nobody or [pxcor] of destino < 2 or [pxcor] of destino > max-pxcor - 2 [
+        set direccion direccion * -1
+        set destino patch-at direccion 0
+      ]
+      move-to destino
+    ]
   ]
+  let cadencia ifelse-value (recogidas >= 4) [7] [max (list 6 (16 - 3 * recogidas))]
+  if ticks mod cadencia = 0 [ disparar ]
 end
 
-to actualizar-oscuridad
+to disparar
   let g one-of guerreros
   if g = nobody [ stop ]
-  ;; la luz de la antorcha se achica a medida que se gasta
-  set radio-vision max (list 1.5 (min (list 4.5 (1.5 + tiempo / 20))))
-  ask patches [
-    let d distance g
-    set pcolor ifelse-value (d <= radio-vision) [color-base]
-      [ ifelse-value (d <= radio-vision + 1.5) [max (list 0 (color-base - 2))] [black] ]
+  ask jefes [
+    let angulos [180]
+    if recogidas = 1 [ set angulos [155 180 205] ]
+    if recogidas >= 2 and distance g > 0 [
+      let a towards g
+      set angulos ifelse-value (recogidas = 2) [ (list a) ] [ (list (a - 25) a (a + 25)) ]
+    ]
+    foreach angulos [ ang ->
+      hatch-enemigos 1 [
+        set clase "bola"
+        set shape "bola-fuego"
+        set color 25
+        set size 0.6
+        set salud 1
+        set heading ang
+        fd 1.2
+      ]
+    ]
   ]
-  ask (turtle-set decoraciones tesoros salidas) [ set hidden? (distance g > radio-vision + 1) ]
 end
 
+to mover-bolas
+  ask enemigos with [clase = "bola"] [
+    let adelante patch-ahead 0.4
+    ifelse adelante = nobody or [tipo] of adelante = "pared" [ die ] [ fd 0.4 ]
+  ]
+end
+
+to romper-cristal [c]
+  ask c [ die ]
+  set recogidas recogidas + 1
+  set puntaje puntaje + 100
+  ask enemigos with [clase = "bola"] [ die ]
+  ask jefes [ set color item recogidas [115 125 13 15 45] ]
+  output-print (word "¡Cristal destruido! (" recogidas " de 4) Morvath se enfurece...")
+  if recogidas >= 4 [
+    display
+    user-message (word "¡El escudo de Morvath se rompió!\n\n"
+      "Ahora es vulnerable: acércate y dale un golpe con la onda de tu espada (tecla J).\n"
+      "Cuidado: está furioso y te lanza ráfagas de fuego.")
+  ]
+end
+
+to golpear-jefe
+  set vida-jefe vida-jefe - 1
+  set puntaje puntaje + 150
+  ask enemigos with [clase = "bola"] [ die ]
+  ask jefes [ set color white ]
+  display
+  wait 0.15
+  ask jefes [ set color 45 ]
+  output-print (word "¡Golpe a Morvath! Le quedan " vida-jefe " golpes.")
+  ifelse vida-jefe <= 0 [
+    victoria
+  ] [
+    ;; el golpe lanza a Kael de vuelta a la entrada
+    ask guerreros [ move-to inicio set inmune 15 ]
+    ask jefes [ set direccion direccion * -1 ]
+  ]
+end
+
+to victoria
+  set estado "fin"
+  set puntaje puntaje + 300 + 100 * vidas
+  repeat 12 [
+    ask jefes [ set size size * 0.8 set color one-of [45 15 9.9] ]
+    display
+    wait 0.06
+  ]
+  ask jefes [ die ]
+  ask enemigos [ die ]
+  ask patches with [tipo != "pared"] [ set pcolor 45 ]
+  display
+  output-print (word "* ¡VICTORIA! Puntaje final: " puntaje " *")
+  user-message (word "¡VICTORIA!\n\nMorvath se deshace en un remolino de ceniza y la Llama del Alba vuelve a brillar.\n"
+    "El sol sale otra vez sobre Aldoria y las criaturas de la sombra regresan a sus cuevas.\n\n"
+    "Kael vuelve a su aldea con la llama en las manos... ya no como herrero, sino como el Guerrero del Alba.\n\n"
+    "Puntaje final: " puntaje "\n\n¡Gracias por jugar!")
+end
+
+;; ---------------------------------------------------------------------
+;;  HISTORIA
+;; ---------------------------------------------------------------------
+
+to-report texto-historia
+  report (word "KAEL: LA LLAMA DEL ALBA\n\n"
+    "El reino de Aldoria vivía en paz gracias a la Llama del Alba, el fuego sagrado que hace salir el sol cada mañana. "
+    "Una noche, Morvath, el Hechicero de Ceniza, robó la llama y se encerró en su castillo, más allá del Bosque de los Lobos.\n\n"
+    "Sin la llama, los días se oscurecen y las criaturas de la sombra salen de sus guaridas.\n\n"
+    "Kael, el hijo del herrero de la aldea de Roble, toma la espada y el escudo de su padre y sale a recuperarla. "
+    "Para entrar al castillo necesitará las runas del sello antiguo, repartidas por todo el reino.\n\n"
+    "Controles: W A S D para moverte y J para lanzar una onda con la espada. Presiona JUGAR para que el mundo se mueva.")
+end
+
+to-report texto-nivel [n]
+  if n = 1 [ report (word "NIVEL 1 - Aldea de Roble en llamas\n\n"
+    "Los duendes de Morvath están quemando la aldea de Kael. ¡Es hora de usar la espada!\n\n"
+    "Acércate a un duende y presiona J: Kael gira con la espada y lanza una onda que golpea todo a su alrededor. "
+    "Si un duende se mete en tu casilla, pierdes una vida. No pises el fuego.\n\n"
+    "Derrota a los 6 duendes para abrir el camino a la muralla (arriba a la derecha).") ]
+  if n = 2 [ report (word "NIVEL 2 - La Muralla de Roble\n\n"
+    "Los duendes eran solo la avanzada: el ejército de Morvath sale del bosque y viene a derribar la muralla de la aldea.\n\n"
+    "Kael sube a la muralla. Este nivel se juega con el MOUSE:\n"
+    "  - Clic en el campo: Kael dispara una flecha a ese punto.\n"
+    "  - Clic en un torreón dorado de la muralla: construye una torre de ballesta (30 de oro).\n"
+    "  - Clic en una torre: la mejora para que dispare más lejos y más rápido (40 de oro).\n\n"
+    "Cada invasor derrotado da oro. Los orcos aguantan más y los arietes golpean muy fuerte la muralla.\n\n"
+    "Empiezas con 120 de oro: ¡construye torres desde el principio!\n\nResiste 4 oleadas sin que la muralla caiga (aguanta 40 golpes).") ]
+  if n = 3 [ report (word "NIVEL 3 - Picos de Hrim\n\n"
+    "La aldea está a salvo. Kael sale a buscar a Morvath, y el camino cruza los glaciares del norte, donde están las primeras runas.\n\n"
+    "El hielo es resbaloso: cuando te mueves sigues deslizándote hasta chocar con una roca o pisar nieve blanca.\n"
+    "Cuidado con las grietas azul oscuro: si caes en una, pierdes una vida.\n\n"
+    "Reúne las 5 runas de hielo y llega al portal.") ]
+  if n = 4 [ report (word "NIVEL 4 - Catacumbas de Umbra\n\n"
+    "El único paso bajo la montaña son las catacumbas de los reyes antiguos. Allí no llega la luz.\n\n"
+    "Tu antorcha dura 60 segundos y su luz se achica a medida que se gasta. "
+    "Cada runa que recojas aviva el fuego: +5 segundos. Cuidado con las trampas de pinchos.\n\n"
+    "Recoge las 9 runas y encuentra la salida del laberinto.") ]
+  if n = 5 [ report (word "NIVEL 5 - Bosque de los Lobos\n\n"
+    "Al salir de las catacumbas, Kael entra al bosque donde Morvath cría a sus lobos de sombra. "
+    "Al otro lado está el castillo.\n\n"
+    "Los lobos te persiguen si te ven y salen sin parar de sus guaridas: "
+    "puedes vencerlos con la espada, pero siempre vendrán más. Muévete rápido.\n\n"
+    "Recoge las 8 runas del bosque y llega al portal del castillo.") ]
+  if n = 6 [ report (word "NIVEL 6 - Castillo de Morvath\n\n"
+    "Con todas las runas, la puerta se abre. Ahí está Morvath, con la Llama del Alba en su báculo.\n\n"
+    "Lo protege un escudo mágico que sale de 4 cristales en las esquinas: destrúyelos con la onda de tu espada (J). "
+    "Con cada cristal se enfurece, se mueve más rápido y empieza a apuntarte con sus bolas de fuego "
+    "(la onda también las destruye).\n\n"
+    "Cuando caiga el escudo, acércate y dale un golpe. ¡Recupera la Llama del Alba!") ]
+  report ""
+end
