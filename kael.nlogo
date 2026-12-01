@@ -833,3 +833,751 @@ to-report texto-nivel [n]
     "Cuando caiga el escudo, acércate y dale un golpe. ¡Recupera la Llama del Alba!") ]
   report ""
 end
+
+
+
+;; ---------------------------------------------------------------------
+;;  MAPAS (25 x 17). # pared  h casa  . suelo  * runa  S inicio  X salida
+;;  o peligro  : nieve  M muralla  B torreón
+;;  G duende  W lobo  L guarida  C cristal  J jefe
+;; ---------------------------------------------------------------------
+
+to-report mapa [n]
+  if n = 1 [ report [
+    "#########################"
+    "#S...#.......G....#....X#"
+    "#....#..o........##.....#"
+    "#..........hh...........#"
+    "#.hh...G...hh....o......#"
+    "#.hh....................#"
+    "#.......o.....hh.....hh.#"
+    "#....hh.......hh..G..hh.#"
+    "#....hh..G..............#"
+    "#................hh.....#"
+    "#.o....hh........hh..o..#"
+    "#......hh...G...........#"
+    "#...........o.....hh....#"
+    "#..hh..G..........hh....#"
+    "#..hh........hh.........#"
+    "#............hh....o....#"
+    "#########################"
+  ] ]
+  if n = 2 [ report [
+    "#########################"
+    "#.M.....................#"
+    "#.B.....................#"
+    "#.M.....................#"
+    "#.M.....................#"
+    "#.B.....................#"
+    "#.M.....................#"
+    "#.M.....................#"
+    "#SB.....................#"
+    "#.M.....................#"
+    "#.M.....................#"
+    "#.B.....................#"
+    "#.M.....................#"
+    "#.M.....................#"
+    "#.B.....................#"
+    "#.M.....................#"
+    "#########################"
+  ] ]
+  if n = 3 [ report [
+    "#########################"
+    "#....#.......*.#:.o....X#"
+    "#.....:.*.......:.*.....#"
+    "#.........#............o#"
+    "##.........*.o..#....#..#"
+    "##.#....#.##............#"
+    "#........#......#.......#"
+    "#..#....#........#....#.#"
+    "##........#....::o..#...#"
+    "#...........#...........#"
+    "#.#......##o............#"
+    "#:.*.##......o.......#o##"
+    "#:..:....#......:...#...#"
+    "#.......#.#.........#...#"
+    "#..........#............#"
+    "#S..........o...........#"
+    "#########################"
+  ] ]
+  if n = 4 [ report [
+    "#########################"
+    "#*......#*#......o.....*#"
+    "#####.#.#.#.#######*#o###"
+    "#.....#.....#.....#.....#"
+    "#.#.#####.#.#.###.#.###X#"
+    "#.#*#.....#.#.......#...#"
+    "#.###.#.###.#.###.###.#.#"
+    "#.....#...........#...#.#"
+    "#.###.#.#.#.#######.###.#"
+    "#...#.#.o.#.......#.#...#"
+    "###.#.#####.###.#.#*#.#.#"
+    "#.....#*#...#....o#.#...#"
+    "#.###.#.#.###.#####.###.#"
+    "#...#...#.#*#...#*......#"
+    "#.#.#####.#.#.#.#######o#"
+    "#S#.....o.#.............#"
+    "#########################"
+  ] ]
+  if n = 5 [ report [
+    "#########################"
+    "#S...##.....*.....##...X#"
+    "#.....#...........#.....#"
+    "#..#..#...####..W..#..#.#"
+    "#..#......#..#.........*#"
+    "#..####...#.*#..###.....#"
+    "#.....#...#.........##L##"
+    "#*....#.......W.........#"
+    "###...####..#####...##..#"
+    "#L........*.#...........#"
+    "#..##.......#...*..#....#"
+    "#...#..W....#......#..W.#"
+    "#...#####........###....#"
+    "#.......#...##........#.#"
+    "#.*.....#....#L..*....#.#"
+    "#............#........#.#"
+    "#########################"
+  ] ]
+  if n = 6 [ report [
+    "#########################"
+    "#C.....................C#"
+    "#.......................#"
+    "#...........J...........#"
+    "#.......................#"
+    "#.......................#"
+    "#...##.............##...#"
+    "#.......................#"
+    "#.........#.....#.......#"
+    "#.......................#"
+    "#...##.............##...#"
+    "#.......................#"
+    "#.......................#"
+    "#C...........S.........C#"
+    "#.......................#"
+    "#.......................#"
+    "#########################"
+  ] ]
+  report []
+end
+@#$#@#$#@
+GRAPHICS-WINDOW
+235
+10
+885
+452
+-1
+-1
+26.0
+1
+10
+1
+1
+1
+0
+0
+0
+1
+0
+24
+0
+16
+1
+1
+1
+ticks
+30.0
+
+BUTTON
+10
+10
+115
+50
+Nuevo juego
+setup
+NIL
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+BUTTON
+120
+10
+225
+50
+Jugar
+go
+T
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+SLIDER
+10
+55
+225
+88
+nivel-inicial
+nivel-inicial
+1
+6
+1
+1
+1
+NIL
+HORIZONTAL
+
+TEXTBOX
+10
+93
+225
+111
+Controles (clic en el mundo primero):
+11
+0.0
+1
+
+BUTTON
+82
+113
+152
+146
+Arriba (W)
+mover 0
+NIL
+1
+T
+OBSERVER
+NIL
+W
+NIL
+NIL
+1
+
+BUTTON
+10
+148
+80
+181
+Izq. (A)
+mover 270
+NIL
+1
+T
+OBSERVER
+NIL
+A
+NIL
+NIL
+1
+
+BUTTON
+82
+148
+152
+181
+Abajo (S)
+mover 180
+NIL
+1
+T
+OBSERVER
+NIL
+S
+NIL
+NIL
+1
+
+BUTTON
+154
+148
+225
+181
+Der. (D)
+mover 90
+NIL
+1
+T
+OBSERVER
+NIL
+D
+NIL
+NIL
+1
+
+BUTTON
+10
+185
+225
+220
+ATACAR con la espada (J)
+atacar
+NIL
+1
+T
+OBSERVER
+NIL
+J
+NIL
+NIL
+1
+
+MONITOR
+10
+226
+225
+271
+Nivel
+nombre-nivel
+0
+1
+11
+
+MONITOR
+10
+276
+75
+321
+Vidas
+vidas
+0
+1
+11
+
+MONITOR
+80
+276
+225
+321
+Objetivo
+texto-objetivo
+0
+1
+11
+
+MONITOR
+10
+326
+115
+371
+Puntaje
+puntaje
+0
+1
+11
+
+MONITOR
+120
+326
+225
+371
+Antorcha (s)
+ifelse-value (nivel = 4) [ceiling tiempo] ["--"]
+0
+1
+11
+
+TEXTBOX
+10
+380
+225
+450
+1. Nuevo juego  2. Jugar\nMuévete con W A S D y ataca con J: la onda golpea todo alrededor.\nEn la muralla se juega con el mouse.\nEl deslizador elige el nivel inicial.
+10
+0.0
+1
+
+OUTPUT
+235
+460
+885
+580
+12
+@#$#@#$#@
+## ¿QUÉ ES?
+
+**Kael: La Llama del Alba** es un videojuego de aventura y acción. Kael, el hijo del herrero de la aldea de Roble, toma la espada de su padre para recuperar la Llama del Alba, robada por Morvath, el Hechicero de Ceniza.
+
+Versión completa: 6 niveles.
+
+## CÓMO JUGAR
+
+1. Presiona **Nuevo juego** y luego **Jugar**.
+2. Haz clic sobre el mundo y muévete con **W A S D** (o con los botones).
+3. Ataca con la tecla **J**: Kael gira con la espada y lanza una onda que golpea todo lo que tiene alrededor.
+4. En la muralla (nivel 2) se juega con el mouse: clic en el campo para disparar, clic en un torreón para construir una torre (30 de oro) y clic en una torre para mejorarla (40).
+5. Cumple el objetivo del nivel para abrir el portal de salida. Tienes 5 vidas para todo el juego.
+
+## NIVELES
+
+1. **Aldea de Roble en llamas**: aprende a usar la onda de espada; derrota a 6 duendes y esquiva el fuego.
+2. **La Muralla de Roble**: defensa de la muralla con el mouse: dispara con clics, construye y mejora torres, y resiste 4 oleadas.
+3. **Picos de Hrim**: hielo resbaloso y grietas; reúne 5 runas.
+4. **Catacumbas de Umbra**: oscuridad, antorcha con tiempo límite y trampas de pinchos.
+5. **Bosque de los Lobos**: lobos que persiguen y salen sin parar de sus guaridas.
+6. **Castillo de Morvath**: jefe final; rompe sus 4 cristales y dale un golpe.
+
+## EXTRAS
+
+- El deslizador `nivel-inicial` permite empezar en cualquier nivel (útil para la presentación).
+@#$#@#$#@
+default
+true
+0
+Polygon -7500403 true true 150 5 40 250 150 205 260 250
+
+roca
+false
+0
+Polygon -14145496 true false 15 255 40 110 120 40 225 55 285 150 270 260
+Polygon -7500403 true true 35 240 55 120 125 60 215 72 265 155 252 245
+Polygon -1644826 true false 80 120 125 80 170 85 120 115
+
+bloque
+false
+0
+Rectangle -14803426 true false 0 0 300 300
+Rectangle -7500403 true true 15 15 285 285
+Polygon -3618616 true false 30 30 270 30 240 60 60 60 60 240 30 270
+Circle -14145496 true false 40 40 24
+Circle -14145496 true false 236 40 24
+Circle -14145496 true false 40 236 24
+Circle -14145496 true false 236 236 24
+
+pino
+false
+0
+Rectangle -10206941 true false 125 215 175 295
+Polygon -15448546 true false 150 5 50 135 250 135
+Polygon -7500403 true true 150 20 68 128 232 128
+Polygon -15448546 true false 150 70 25 230 275 230
+Polygon -7500403 true true 150 88 45 222 255 222
+
+portal
+false
+0
+Circle -14145496 true false 10 10 280
+Circle -7500403 true true 25 25 250
+Circle -14145496 true false 70 70 160
+Circle -7500403 true true 95 95 110
+Polygon -1 true false 150 100 162 134 198 135 169 156 179 190 150 170 121 190 131 156 102 135 138 134
+
+guerrero
+false
+0
+Polygon -7197919 true false 95 110 205 110 228 272 72 272
+Rectangle -10863842 true false 112 215 140 282
+Rectangle -10863842 true false 160 215 188 282
+Rectangle -12901358 true false 105 262 145 292
+Rectangle -12901358 true false 155 262 195 292
+Polygon -7500403 true true 100 108 200 108 212 222 88 222
+Rectangle -9747421 true false 90 198 210 214
+Rectangle -2839539 true false 140 196 160 216
+Polygon -2839539 true false 150 128 170 155 150 184 130 155
+Circle -933251 true false 110 42 80
+Polygon -7500403 true true 104 82 108 45 150 22 192 45 196 82 184 68 116 68
+Polygon -4179669 true false 146 26 160 0 205 4 178 32
+Circle -16777216 true false 140 80 13
+Circle -16777216 true false 168 80 13
+Polygon -7448004 true false 148 104 172 104 160 110
+Circle -8762849 true false 28 118 96
+Circle -3562969 true false 40 130 72
+Circle -8762849 true false 64 154 24
+Circle -933251 true false 196 146 32
+Polygon -1709848 true false 221 26 237 26 237 150 221 150
+Polygon -1709848 true false 221 26 229 0 237 26
+Polygon -5589064 true false 229 10 233 10 233 148 229 148
+Rectangle -2839539 true false 204 148 254 160
+Rectangle -10863842 true false 223 160 235 194
+Circle -2839539 true false 221 190 16
+
+guerrero-izq
+false
+0
+Polygon -7197919 true false 205 110 95 110 72 272 228 272
+Rectangle -10863842 true false 160 215 188 282
+Rectangle -10863842 true false 112 215 140 282
+Rectangle -12901358 true false 155 262 195 292
+Rectangle -12901358 true false 105 262 145 292
+Polygon -7500403 true true 200 108 100 108 88 222 212 222
+Rectangle -9747421 true false 90 198 210 214
+Rectangle -2839539 true false 140 196 160 216
+Polygon -2839539 true false 150 128 130 155 150 184 170 155
+Circle -933251 true false 110 42 80
+Polygon -7500403 true true 196 82 192 45 150 22 108 45 104 82 116 68 184 68
+Polygon -4179669 true false 154 26 140 0 95 4 122 32
+Circle -16777216 true false 147 80 13
+Circle -16777216 true false 119 80 13
+Polygon -7448004 true false 152 104 128 104 140 110
+Circle -8762849 true false 176 118 96
+Circle -3562969 true false 188 130 72
+Circle -8762849 true false 212 154 24
+Circle -933251 true false 72 146 32
+Polygon -1709848 true false 79 26 63 26 63 150 79 150
+Polygon -1709848 true false 79 26 71 0 63 26
+Polygon -5589064 true false 71 10 67 10 67 148 71 148
+Rectangle -2839539 true false 46 148 96 160
+Rectangle -10863842 true false 65 160 77 194
+Circle -2839539 true false 63 190 16
+
+duende
+false
+0
+Polygon -9744598 true false 100 150 200 150 216 262 84 262
+Rectangle -12702697 true false 110 255 140 292
+Rectangle -12702697 true false 160 255 190 292
+Polygon -7500403 true true 92 112 18 66 96 142
+Polygon -7500403 true true 208 112 282 66 204 142
+Circle -7500403 true true 85 50 130
+Circle -733121 true false 108 92 34
+Circle -733121 true false 158 92 34
+Circle -16777216 true false 122 104 13
+Circle -16777216 true false 172 104 13
+Polygon -16777216 true false 100 88 140 100 142 92 104 80
+Polygon -16777216 true false 200 88 160 100 158 92 196 80
+Polygon -16777216 true false 112 148 188 148 150 170
+Polygon -1 true false 122 148 132 160 142 148
+Polygon -1 true false 158 148 168 160 178 148
+Rectangle -4340793 true false 226 140 238 222
+Rectangle -10863842 true false 214 220 250 230
+Rectangle -10863842 true false 226 230 238 258
+
+lobo
+false
+0
+Polygon -7500403 true true 60 110 74 18 132 80
+Polygon -7500403 true true 240 110 226 18 168 80
+Polygon -1531744 true false 80 92 84 45 114 80
+Polygon -1531744 true false 220 92 216 45 186 80
+Polygon -7500403 true true 55 100 150 60 245 100 255 170 205 232 150 282 95 232 45 170
+Polygon -2762532 true false 112 176 150 156 188 176 176 242 150 266 124 242
+Circle -16777216 true false 134 202 32
+Circle -1618884 true false 92 122 34
+Circle -1618884 true false 174 122 34
+Circle -16777216 true false 104 132 13
+Circle -16777216 true false 186 132 13
+Polygon -16777216 true false 82 112 138 134 138 122 88 102
+Polygon -16777216 true false 218 112 162 134 162 122 212 102
+Polygon -1 true false 128 246 137 276 146 246
+Polygon -1 true false 154 246 163 276 172 246
+
+runa
+false
+0
+Polygon -10654338 true false 60 25 240 25 272 150 240 275 60 275 28 150
+Polygon -13746093 true false 76 46 224 46 250 150 224 254 76 254 50 150
+Polygon -7500403 true true 140 70 160 70 160 230 140 230
+Polygon -7500403 true true 160 86 214 128 202 144 160 112
+Polygon -7500403 true true 140 184 86 148 98 134 140 160
+
+casa
+false
+0
+Rectangle -2705012 true false 45 130 255 288
+Polygon -7500403 true true 18 145 150 22 282 145
+Rectangle -9549014 true false 124 198 176 288
+Rectangle -8011287 true false 65 165 105 205
+Rectangle -8011287 true false 195 165 235 205
+Rectangle -10665929 true false 83 165 87 205
+Rectangle -10665929 true false 213 165 217 205
+Polygon -1671646 true false 190 70 205 30 220 60 232 20 245 75 230 100 200 100
+Polygon -399457 true false 205 95 212 62 222 80 230 55 236 95
+
+empalizada
+false
+0
+Polygon -12901358 true false 240 300 240 60 270 12 300 60 300 300
+Polygon -7500403 true true 242 298 242 62 270 18 298 62 298 298
+Polygon -12901358 true false 180 300 180 60 210 12 240 60 240 300
+Polygon -7500403 true true 182 298 182 62 210 18 238 62 238 298
+Polygon -12901358 true false 120 300 120 60 150 12 180 60 180 300
+Polygon -7500403 true true 122 298 122 62 150 18 178 62 178 298
+Polygon -12901358 true false 60 300 60 60 90 12 120 60 120 300
+Polygon -7500403 true true 62 298 62 62 90 18 118 62 118 298
+Polygon -12901358 true false 0 300 0 60 30 12 60 60 60 300
+Polygon -7500403 true true 2 298 2 62 30 18 58 62 58 298
+Rectangle -11915497 true false 0 120 300 140
+Rectangle -11915497 true false 0 222 300 242
+Rectangle -11915497 true false 0 120 300 140
+Rectangle -11915497 true false 0 222 300 242
+
+fuego
+false
+0
+Polygon -4179669 true false 60 288 38 180 84 88 112 160 150 12 190 150 216 80 262 180 240 288
+Polygon -7500403 true true 86 288 76 200 110 140 126 190 150 80 174 190 194 140 224 200 214 288
+Polygon -399457 true false 114 288 108 230 150 158 192 230 186 288
+
+muro
+false
+0
+Rectangle -7500403 true true 0 0 300 300
+Rectangle -14935012 true false 0 94 300 106
+Rectangle -14935012 true false 0 194 300 206
+Rectangle -14935012 true false 144 0 156 94
+Rectangle -14935012 true false 70 106 82 194
+Rectangle -14935012 true false 218 106 230 194
+Rectangle -14935012 true false 144 206 156 300
+Rectangle -13730510 true false 20 250 60 262
+Rectangle -13730510 true false 240 40 270 50
+
+pinchos
+false
+0
+Rectangle -11711155 true false 18 238 282 282
+Polygon -7500403 true true 28 240 60 58 92 240
+Polygon -7500403 true true 104 240 150 26 196 240
+Polygon -7500403 true true 208 240 240 58 272 240
+Polygon -1 true false 56 90 60 58 66 120
+Polygon -1 true false 146 60 150 26 156 100
+Polygon -1 true false 236 90 240 58 246 120
+Polygon -7197919 true false 140 60 150 26 160 60
+
+cueva
+false
+0
+Polygon -10662345 true false 8 290 28 118 100 36 200 36 272 118 292 290
+Polygon -7500403 true true 30 290 46 130 108 58 192 58 254 130 270 290
+Polygon -15658735 true false 70 290 80 172 150 118 220 172 230 290
+Circle -1618884 true false 112 198 20
+Circle -1618884 true false 168 198 20
+Rectangle -1 true false 40 272 90 280
+Circle -1 true false 32 266 16
+Circle -1 true false 84 266 16
+
+cristal
+false
+0
+Polygon -14987406 true false 150 8 232 110 192 292 108 292 68 110
+Polygon -7500403 true true 150 30 212 114 178 272 122 272 88 114
+Polygon -1 true false 150 50 170 114 150 200 134 114
+Rectangle -11184811 true false 88 268 212 296
+
+hechicero
+false
+0
+Polygon -7500403 true true 150 40 256 296 44 296
+Polygon -15066578 true false 150 60 230 296 70 296
+Polygon -7500403 true true 88 62 150 0 212 62 224 132 76 132
+Circle -16777216 true false 104 52 92
+Circle -932849 true false 118 82 22
+Circle -932849 true false 160 82 22
+Polygon -4340793 true false 118 124 182 124 150 210
+Rectangle -932849 true false 96 196 204 206
+Polygon -932849 true false 140 230 160 230 150 260
+Polygon -932849 true false 110 250 125 250 118 275
+Rectangle -9549014 true false 254 40 268 296
+Circle -3628422 true false 236 146 32
+Circle -1671646 true false 236 4 50
+Circle -399457 true false 250 16 22
+
+bola-fuego
+true
+0
+Polygon -1671646 true false 92 150 150 300 208 150
+Circle -4179669 true false 72 22 156
+Circle -7500403 true true 86 36 128
+Circle -399457 true false 115 62 70
+
+orco
+false
+0
+Polygon -10665929 true false 80 140 220 140 240 265 60 265
+Rectangle -12703965 true false 95 255 135 292
+Rectangle -12703965 true false 165 255 205 292
+Circle -8545446 true false 70 40 160
+Polygon -7500403 true true 72 85 150 20 228 85 228 100 72 100
+Rectangle -7500403 true true 140 60 160 125
+Circle -733121 true false 100 108 30
+Circle -733121 true false 170 108 30
+Circle -16777216 true false 110 116 12
+Circle -16777216 true false 180 116 12
+Polygon -16777216 true false 105 165 195 165 185 185 115 185
+Polygon -1 true false 112 165 120 145 128 165
+Polygon -1 true false 172 165 180 145 188 165
+Rectangle -9549014 true false 236 110 250 250
+Circle -8418163 true false 218 70 50
+
+torre
+false
+0
+Rectangle -8418163 true false 70 110 230 295
+Rectangle -6969946 true false 85 110 215 295
+Rectangle -8418163 true false 50 70 250 120
+Rectangle -8418163 true false 50 40 85 75
+Rectangle -8418163 true false 132 40 168 75
+Rectangle -8418163 true false 215 40 250 75
+Rectangle -13877680 true false 135 150 165 200
+Rectangle -10654338 true false 85 240 215 250
+Rectangle -10654338 true false 85 180 120 188
+Rectangle -10654338 true false 180 210 215 218
+Rectangle -9549014 true false 146 0 154 45
+Polygon -7500403 true true 154 0 205 12 154 25
+Polygon -9549014 true false 95 92 205 92 205 100 95 100
+Polygon -2839539 true false 150 80 160 96 140 96
+
+base
+false
+0
+Circle -10654338 true false 20 20 260
+Circle -7500403 true true 40 40 220
+Rectangle -10654338 true false 145 40 155 260
+Rectangle -10654338 true false 40 145 260 155
+Circle -10654338 true false 115 115 70
+
+ariete
+false
+0
+Polygon -10665929 true false 60 60 240 60 270 130 30 130
+Rectangle -9549014 true false 40 125 260 215
+Rectangle -12901358 true false 40 160 260 170
+Rectangle -7500403 true true 0 145 300 185
+Polygon -8418163 true false 0 135 30 135 30 195 0 195
+Circle -12901358 true false 45 200 70
+Circle -8418163 true false 68 223 24
+Circle -12901358 true false 185 200 70
+Circle -8418163 true false 208 223 24
+
+flecha
+true
+0
+Rectangle -9549014 true false 140 60 160 270
+Polygon -4340793 true false 150 0 185 70 115 70
+Polygon -7500403 true true 140 230 105 290 140 270
+Polygon -7500403 true true 160 230 195 290 160 270
+
+onda
+false
+0
+Circle -7500403 false true 10 10 280
+Circle -7500403 false true 40 40 220
+Circle -5318927 false false 70 70 160
+@#$#@#$#@
+NetLogo 6.4.0
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+default
+0.0
+-0.2 0 0.0 1.0
+0.0 1 1.0 0.0
+0.2 0 0.0 1.0
+link direction
+true
+0
+Line -7500403 true 150 150 90 180
+Line -7500403 true 150 150 210 180
+@#$#@#$#@
+0
+@#$#@#$#@
