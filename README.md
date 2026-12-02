@@ -58,7 +58,7 @@ El reino de **Aldoria** vivía en paz gracias a la **Llama del Alba**, el fuego 
 
 Los duendes de Morvath queman la aldea de Kael. Es el nivel donde se aprende a pelear: **el objetivo no es recoger nada, sino derrotar a los 6 duendes con la onda de espada**. Los duendes caminan despacio entre las casas y de vez en cuando se acercan a Kael; basta con ponerse junto a uno y presionar `J`. Las casillas en llamas quitan una vida. Al vencerlos se abre el camino del norte.
 
-!\[Nivel 1](img/nivel1.png)
+![Nivel 1](img/nivel1.png)
 
 ### Nivel 2 — La Muralla de Roble
 
@@ -70,31 +70,31 @@ Los duendes eran solo la avanzada: el ejército de Morvath sale del bosque y vie
 
 Cada enemigo derrotado da oro (invasor 3, orco 6, ariete 12) y cada oleada superada da 25 más. Se empieza con **120 de oro**, suficiente para 4 torres. Hay que resistir **4 oleadas**: aparecen **orcos** que aguantan más golpes y, al final, **arietes** que golpean la muralla con mucha fuerza. La muralla aguanta 40 golpes y se va agrietando; si cae, se pierde una vida y la defensa empieza de nuevo.
 
-!\[Nivel 2](img/nivel2.png)
+![Nivel 2](img/nivel2.png)
 
 ### Nivel 3 — Picos de Hrim
 
 Con la aldea a salvo, Kael sale a buscar a Morvath y el camino cruza los glaciares. **Cambia todo:** ya no hay enemigos, el reto es un rompecabezas. **El hielo es resbaloso:** al moverte sigues deslizándote hasta chocar con una roca o pisar nieve blanca, así que cada movimiento se piensa. Las **grietas azul oscuro** quitan una vida. Hay que reunir **5 runas de hielo**.
 
-!\[Nivel 3](img/nivel3.png)
+![Nivel 3](img/nivel3.png)
 
 ### Nivel 4 — Catacumbas de Umbra
 
 El único paso bajo la montaña son las catacumbas de los reyes antiguos. **Nueva regla: oscuridad y tiempo límite.** Es un laberinto donde solo se ve lo que ilumina la antorcha, que dura **60 segundos** y alumbra menos a medida que se gasta. Cada una de las **9 runas** aviva el fuego (+5 segundos). En los pasillos hay **trampas de pinchos** que solo se ven cuando ya estás cerca.
 
-!\[Nivel 4](img/nivel4.png)
+![Nivel 4](img/nivel4.png)
 
 ### Nivel 5 — Bosque de los Lobos
 
 Al salir de las catacumbas, Kael entra al bosque donde Morvath cría a sus lobos de sombra; al otro lado está el castillo. **Vuelven los enemigos, pero más peligrosos:** los lobos son más rápidos que los duendes, **persiguen a Kael** cuando lo ven y **salen sin parar de sus guaridas** (cuevas). Se pueden vencer con la espada, pero siempre vendrán más, así que la clave es reunir rápido las **8 runas**.
 
-!\[Nivel 5](img/nivel5.png)
+![Nivel 5](img/nivel5.png)
 
 ### Nivel 6 — Castillo de Morvath
 
 El jefe final. Morvath se mueve de lado a lado y **lanza bolas de fuego** (que se pueden cortar con la espada). **El objetivo cambia dos veces:** primero hay que **destruir los 4 cristales de escudo** de las esquinas. Con cada cristal Morvath se enfurece (cambia de color), se mueve más rápido y su ataque evoluciona: dispara hacia abajo, luego en abanico, después **apunta directo a Kael** y al final lanza ráfagas triples. Cuando cae el escudo, hay que acercarse y **darle un golpe** con la onda de espada para derrotarlo. La onda llega un poco más lejos contra Morvath por su tamaño.
 
-!\[Nivel 6](img/nivel6.png)
+![Nivel 6](img/nivel6.png)
 
 ## Creadores
 
